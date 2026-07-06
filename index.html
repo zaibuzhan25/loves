@@ -108,7 +108,7 @@ case"k":o=ctx.createOscillator();g=ctx.createGain();f=ctx.createBiquadFilter();f
 case"i":for(var k=0;k<3;k++)setTimeout(function(){try{var o=ctx.createOscillator(),g=ctx.createGain();o.type="square";o.frequency.value=200+Math.random()*800;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.15);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.15)}catch(e){}},k*200);break;
 case"s":[523.25,659.25,783.99].forEach(function(f,i){setTimeout(function(){try{var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.15,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.8);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.8)}catch(e){}},i*200)});break
 }}catch(e){}}
-function spk(t){try{if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.9;var v=speechSynthesis.getVoices(),j=v.find(function(v){return v.lang.startsWith("ja")});if(j)u.voice=j;speechSynthesis.speak(u)}catch(e){}}
+function spk(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.9;try{u.lang="ja-JP"}catch(e){}speechSynthesis.speak(u)}catch(e){}}
 function tp(text,sub,cls){var tn=$("tn"),ts=$("ts");tn.textContent=text;ts.textContent=sub;tn.className="tn "+cls;$("tp").style.opacity="1";$("tp").style.transform="scale(1)";setTimeout(function(){$("tp").style.opacity="0";$("tp").style.transform="scale(.5)"},1000)}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function ftg(){lock=true;
