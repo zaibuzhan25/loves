@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>告白</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:"Noto Serif SC","Yu Mincho","SimSun",serif;background:#0a0a14;color:#f5e6d3;user-select:none}
+.s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;opacity:0;pointer-events:none;transition:opacity .8s}
+.s.a{opacity:1;pointer-events:auto}
+#x{background:radial-gradient(ellipse at 50% 30%,#2d1b4e 0%,#1a0a2e 40%,#0d0d1a 100%)}
+.xh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.xg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,#ff6b9d15 0%,transparent 60%)}
+.xh div{position:absolute;bottom:-40px;animation:xhr linear infinite;opacity:0}
+@keyframes xhr{0%{transform:translateY(0)scale(.4)rotate(0deg);opacity:0}10%{opacity:.5}40%{opacity:.3}100%{transform:translateY(-100vh)scale(1)rotate(30deg);opacity:0}}
+.m{position:absolute;top:6%;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffb3c6 0%,#ff7f9f44,transparent);box-shadow:0 0 120px #ff6b9d44,0 0 200px #ff6b9d22;animation:mp 6s ease-in-out infinite;pointer-events:none}
+@keyframes mp{0%,100%{transform:translateX(-50%)scale(1);opacity:.7}50%{transform:translateX(-50%)scale(1.06);opacity:1}}
+.pt{position:absolute;width:6px;height:6px;border-radius:50%;opacity:0;animation:fl linear infinite;pointer-events:none}
+@keyframes fl{0%{opacity:0}10%{opacity:.8}90%{opacity:.4}100%{transform:translateY(-100vh)translateX(60px);opacity:0}}
+.pl{position:absolute;top:-20px;width:14px;height:10px;border-radius:50% 0 50% 0;opacity:.5;animation:pf linear infinite;pointer-events:none}
+@keyframes pf{0%{transform:translateY(0)rotate(0deg);opacity:.6}100%{transform:translateY(100vh)rotate(800deg)translateX(80px);opacity:0}}
+.q{font-family:ZCOOL QingKe HuangYou,"Noto Sans SC","Yu Gothic",sans-serif;font-size:clamp(2rem,6vw,3.5rem);text-shadow:0 0 50px #ff6b9d66,0 0 100px #ff6b9d33;margin-bottom:8px;text-align:center;line-height:1.4;white-space:nowrap}
+.p{color:#d4a0b0;margin-bottom:48px;text-align:center}
+.bb{text-align:center;margin-top:20px}
+.by,.bn{position:relative;font-size:1.2rem;font-weight:700;padding:16px 40px;border:none;border-radius:50px;cursor:pointer;margin:0 8px;min-width:140px;transition:all .3s;letter-spacing:2px;z-index:2}
+.by{background:linear-gradient(135deg,#ff6b6b,#ee5a24);color:#fff;box-shadow:0 4px 25px #ff6b6b55}
+.by:hover{transform:translateY(-3px)scale(1.04);box-shadow:0 8px 40px #ff6b6b88}
+.bn{background:transparent;color:#f5e6d3;border:2px solid #ff7f3f44}
+.bn:hover{border-color:#dc143c;color:#dc143c;transform:translateY(-3px)scale(1.04)}
+#ok{background:radial-gradient(ellipse at center,#3d1a3e 0%,#1a0a2e 50%,#0d0d1a 100%);z-index:20}
+.o{font-size:2rem;margin-bottom:16px;text-align:center}
+.r{color:#a09080;margin-bottom:40px;text-align:center}
+.rt{background:transparent;border:1px solid #a09080;color:#a09080;border-radius:50px;cursor:pointer;padding:12px 32px;display:block;margin:0 auto;transition:all .3s}
+.rt:hover{border-color:#ff7f3f;color:#ff7f3f}
+dl{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:min(85%,500px);background:linear-gradient(135deg,#2a1a2ecc,#1a1226cc);backdrop-filter:blur(12px);border:1px solid #ff6b9d44;border-radius:12px;padding:16px 24px;z-index:15;opacity:0;transition:opacity .4s}
+dl.s{opacity:1}
+ds{color:#ff6b9d;font-size:.8rem;font-weight:700}
+dt{font-family:"Noto Sans SC","Yu Gothic","Meiryo",sans-serif;font-size:1rem;line-height:1.6;min-height:1.4em}
+dt span{opacity:0;animation:ci .03s forwards}
+@keyframes ci{to{opacity:1}}
+dn{display:block;text-align:right;font-size:.75rem;color:#d4a0b0;animation:bk 1.2s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:0}}
+.tp{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:scale(.5)}
+.tp.s{animation:ti 1.2s forwards}
+@keyframes ti{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.15)}50%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.7)translateY(-50px)}}
+.tn{font-family:"Noto Serif SC","Yu Mincho","SimSun","MS Mincho",serif;font-size:clamp(2.5rem,8vw,4.5rem);font-weight:700;text-align:center;letter-spacing:8px;text-shadow:0 0 50px currentColor,0 0 100px currentColor}
+.tg{color:#ffd700}.tk{color:#8b5cf6}.ti{color:#ff0033}
+.ts{font-family:"Noto Sans SC","Yu Gothic","SimHei",sans-serif;font-size:.8rem;color:#a09080;text-align:center;margin-top:8px}
+.ov{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0}
+.ov.a{opacity:1}
+#fg{background:radial-gradient(circle,#fff,#ffd700,#ff8c00);z-index:100}
+#fg.a{animation:ff .7s forwards}
+@keyframes ff{0%{opacity:0}15%{opacity:1}55%{opacity:.8}100%{opacity:0}}
+.ft{position:fixed;z-index:55;width:50px;height:50px;border:2px solid #ffd700;border-radius:50%;opacity:0;animation:tf .6s forwards;pointer-events:none}
+@keyframes tf{0%{transform:translate(-50%,-50%)scale(.3);opacity:.8}100%{transform:translate(-50%,-50%)scale(2);opacity:0}}
+#km{background:#0a0a14;z-index:100}
+#km.a{animation:kv 1.2s forwards}
+@keyframes kv{0%{clip-path:circle(0% at 50% 50%);opacity:0}30%{clip-path:circle(30% at 50% 50%);opacity:.9;background:radial-gradient(circle,#8b5cf6,transparent)}60%{clip-path:circle(60% at 50% 50%);opacity:.7}100%{clip-path:circle(100% at 50% 50%);opacity:1;background:#0a0a14}}
+.ks{position:fixed;inset:0;z-index:101;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0}
+.ks.a{opacity:1}
+.ki{position:absolute;border-radius:50%;border-top-color:transparent;animation:sp .8s linear infinite}
+.ki:nth-child(1){width:300px;height:300px;border:3px solid #8b5cf6}
+.ki:nth-child(2){width:200px;height:200px;border:3px solid #6d28d9;animation-duration:.6s;animation-direction:reverse}
+.ki:nth-child(3){width:100px;height:100px;border:3px solid #a78bfa;animation-duration:.4s}
+@keyframes sp{to{transform:rotate(360deg)}}
+#iz{background:transparent;z-index:100}
+#iz.a{animation:if .08s infinite}
+@keyframes if{0%{background:#0a0a14}40%{background:#001a00}80%{background:#2a0020}100%{background:#0a0a14}}
+
+.it{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(1.5rem,4vw,2.5rem);color:#ff0033;text-shadow:0 0 30px #ff003366;font-weight:700;pointer-events:none;opacity:0}
+.it.a{opacity:1;animation:tg .15s infinite}
+@keyframes tg{0%{transform:translate(0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}80%{transform:translate(-3px,5px)}100%{transform:translate(0)}}
+.ht{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:21}
+.ht div{position:absolute;bottom:-30px;animation:hr linear infinite;opacity:0}
+@keyframes hr{0%{transform:translateY(0)scale(.5);opacity:0}15%{opacity:.9}85%{opacity:.6}100%{transform:translateY(-100vh)scale(1.2);opacity:0}}
+@media(max-width:480px){dl{bottom:60px;padding:12px 16px}.by,.bn{min-width:110px;padding:14px 24px;font-size:.95rem}}
+</style>
+</head><body>
+<div id="x" class="s a"><div class="m"></div><div class="xg"></div><div class="xh" id="xh"></div><div id="pts"></div><div id="pls"></div>
+<div class="q">可不可以成为我的恋人？</div>
+<div class="p">—— 我有话想对你说 ——</div>
+<div class="bb"><button class="by" id="y">💕 愿意</button><button class="bn" id="n">💔 不愿意</button></div></div>
+<dl id="d"><ds></ds><dt id="dt"></dt><dn>▼</dn></dl>
+<div id="ok" class="s"><div class="ht" id="ht"></div>
+<div class="o">❤️ 谢谢你 ❤️</div>
+<div class="r">从今以后，请多指教</div>
+<button class="rt" id="z">重新开始</button></div>
+<div class="tp" id="tp"><div class="tn" id="tn"></div><div class="ts" id="ts"></div></div>
+<div class="ov" id="fg"></div><div class="ov" id="km"></div>
+<div class="ks" id="ks"><div class="ki"></div><div class="ki"></div><div class="ki"></div></div>
+<div class="ov" id="iz"></div><div class="it" id="it"></div>
+<script>
+var ctx=null,bgm=false,lock=false,di=false;
+var D={bx:document.getElementById("d"),sp:document.querySelector("ds"),tx:document.getElementById("dt"),nx:document.querySelector("dn"),tm:null,st:null,
+sh:function(s,t,d){clearTimeout(this.tm);clearTimeout(this.st);this.sp.textContent=s;this.tx.innerHTML="";this.nx.style.display="none";this.bx.style.opacity="1";var i=0,c=t.split(""),p=function(){if(i>=c.length){D.nx.style.display="block";if(d>0)D.st=setTimeout(function(){D.hd()},d);return}var n=document.createElement("span");n.textContent=c[i];D.tx.appendChild(n);i++;var w=["?","?","?","?","?"].includes(c[i-1])?200:40;D.tm=setTimeout(p,w)};p()},
+hd:function(){this.bx.style.opacity="0"},
+iv:function(){return this.bx.style.opacity==="1"}};
+function crP(){var c=document.getElementById("pts");for(var i=0;i<25;i++){var p=document.createElement("div");p.className="pt";p.style.left=Math.random()*100+"%";p.style.width=(2+Math.random()*4)+"px";p.style.height=p.style.width;p.style.animationDuration=(8+Math.random()*12)+"s";p.style.animationDelay=(Math.random()*10)+"s";p.style.background=Math.random()>.5?"#ffd700":"#ff7f3f";c.appendChild(p)}}
+function crP2(){var c=document.getElementById("pls");for(var i=0;i<10;i++){var p=document.createElement("div");p.className="pl";p.style.left=Math.random()*110+"%";p.style.animationDuration=(10+Math.random()*14)+"s";p.style.animationDelay=Math.random()*15+"s";p.style.width=(10+Math.random()*8)+"px";p.style.height=(8+Math.random()*4)+"px";p.style.background=["#ff6b9d","#ff9eb5","#ffb3c6","#ff80ab","#f48fb1"][Math.floor(Math.random()*4)];c.appendChild(p)}}
+function crXH(){var c=document.getElementById("xh");for(var i=0;i<15;i++){var h=document.createElement("div");h.textContent="♥";h.style.left=Math.random()*100+"%";h.style.fontSize=(12+Math.random()*20)+"px";h.style.color=["#ff6b9d","#ff9eb5","#ffb3c6"][Math.floor(Math.random()*3)];h.style.animationDuration=(8+Math.random()*12)+"s";h.style.animationDelay=Math.random()*10+"s";c.appendChild(h)}}
+function crH(){var c=document.getElementById("ht");for(var i=0;i<30;i++){var h=document.createElement("div");h.textContent=["❤","💕","💖","💗","💝"][Math.floor(Math.random()*5)];h.style.left=Math.random()*100+"%";h.style.fontSize=(16+Math.random()*24)+"px";h.style.animationDuration=(4+Math.random()*6)+"s";h.style.animationDelay=Math.random()*8+"s";c.appendChild(h)}}
+function $(i){return document.getElementById(i)}
+function playBGM(){if(bgm)return;bgm=true;try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(ctx&&ctx.state==="suspended")ctx.resume();var n=[220,261.63,293.66,349.23,392,440],s=0;setInterval(function(){if(!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=n[s%n.length];g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.5);s++},700)}
+function sfx(t){try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(ctx&&ctx.state==="suspended")ctx.resume();try{var o,g,f,l,lg;switch(t){
+case"f":o=ctx.createOscillator();g=ctx.createGain();f=ctx.createBiquadFilter();f.type="bandpass";f.frequency.setValueAtTime(800,ctx.currentTime);f.frequency.exponentialRampToValueAtTime(3000,ctx.currentTime+.3);f.Q.value=2;o.type="sawtooth";o.frequency.setValueAtTime(400,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(1200,ctx.currentTime+.3);g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.4);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.4);break;
+case"k":o=ctx.createOscillator();g=ctx.createGain();f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(2000,ctx.currentTime);f.frequency.exponentialRampToValueAtTime(200,ctx.currentTime+1);o.type="sine";o.frequency.setValueAtTime(600,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(100,ctx.currentTime+1);g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1);l=ctx.createOscillator();lg=ctx.createGain();l.frequency.value=8;lg.gain.value=30;l.connect(lg);lg.connect(o.frequency);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start();l.start();o.stop(ctx.currentTime+1);l.stop(ctx.currentTime+1);break;
+case"i":for(var k=0;k<3;k++)setTimeout(function(){try{var o=ctx.createOscillator(),g=ctx.createGain();o.type="square";o.frequency.value=200+Math.random()*800;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.15);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.15)}catch(e){}},k*200);break;
+case"s":[523.25,659.25,783.99].forEach(function(f,i){setTimeout(function(){try{var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.15,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.8);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.8)}catch(e){}},i*200)});break
+}}catch(e){}}
+function spk(t){try{if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.9;var v=speechSynthesis.getVoices(),j=v.find(function(v){return v.lang.startsWith("ja")});if(j)u.voice=j;speechSynthesis.speak(u)}catch(e){}}
+function tp(text,sub,cls){var tn=$("tn"),ts=$("ts");tn.textContent=text;ts.textContent=sub;tn.className="tn "+cls;$("tp").style.opacity="1";$("tp").style.transform="scale(1)";setTimeout(function(){$("tp").style.opacity="0";$("tp").style.transform="scale(.5)"},1000)}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function ftg(){lock=true;
+var b=$("n");sfx("f");spk("飛雷神の術");tp("飛雷神の術","FTG","tg");
+D.sh("波風水门","時空間忍術… 飛雷神の術！");
+$("fg").classList.add("a");
+var r=b.getBoundingClientRect();
+setTimeout(function(){
+for(var k=0;k<3;k++){var t=document.createElement("div");t.className="ft";t.style.left=(r.left+r.width/2+(Math.random()-.5)*80)+"px";t.style.top=(r.top+r.height/2+(Math.random()-.5)*80)+"px";t.style.animationDelay=(k*.1)+"s";document.body.appendChild(t);setTimeout(function(){t.remove()},800)}
+var fx=10+Math.random()*(window.innerWidth-200);var fy=10+Math.random()*(window.innerHeight-100);
+if(fx<0)fx=10;if(fy<0)fy=10;if(fx>window.innerWidth-200)fx=window.innerWidth-200;if(fy>window.innerHeight-100)fy=window.innerHeight-100;
+b.style.position="fixed";b.style.left=fx+"px";b.style.top=fy+"px";b.style.zIndex="99";
+$("fg").classList.remove("a");
+D.sh("波風水门","さて… どこに飛ばそうかな？",2000);
+setTimeout(function(){D.hd();lock=false},2500);
+},200)}
+function kamui(){lock=true;
+var b=$("n");sfx("k");spk("神威");tp("神威","Kamui","tk");
+D.sh("带土","神威… 無駄だ。");
+var r=b.getBoundingClientRect();
+var dark=document.createElement("div");
+dark.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:96;opacity:0;transition:opacity .8s";
+document.body.appendChild(dark);
+dark.style.opacity="1";
+var img=document.createElement("img");
+img.src="神威.png";
+img.style.cssText="position:fixed;z-index:98;pointer-events:none;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .6s,transform .6s;transform:scale(.2) rotate(0deg)";
+img.style.left=(r.left+r.width/2-75)+"px";
+img.style.top=(r.top+r.height/2-75)+"px";
+img.style.width="150px";img.style.height="150px";
+document.body.appendChild(img);
+setTimeout(function(){img.style.opacity=".6";img.style.transform="scale(1.5) rotate(45deg)"},50);
+setTimeout(function(){
+b.style.opacity=".05";b.style.pointerEvents="none";b.style.filter="blur(8px)";
+img.style.transform="scale(3) rotate(680deg)";img.style.opacity=".4";
+setTimeout(function(){
+D.sh("带土","その程度の攻撃は… 全て虚ろに消えさる。",2000);
+img.style.opacity="0";img.style.transform="scale(.1)";
+dark.style.opacity="0";
+b.style.opacity="1";b.style.pointerEvents="auto";b.style.filter="none";
+b.style.position="";b.style.left="";b.style.top="";
+setTimeout(function(){img.remove();dark.remove();D.hd();lock=false},800);
+},1500);
+},400)}function izanami(){lock=true;
+sfx("i");spk("伊邪那美");tp("伊邪那美","Izanami","ti");
+D.sh("鼬","伊邪那美… 無限の地獄で永遠に徘徊うがいい。");
+$("iz").classList.add("a");$("it").style.opacity="1";
+$("it").innerHTML="可不可以成为我的恋人？<br>可不可以成为我的恋人？<br>可不可以成为我的恋人？";
+setTimeout(function(){
+for(var k=0;k<5;k++){var c=$("n").cloneNode(true);c.removeAttribute("id");c.style.position="fixed";c.style.left=(20+Math.random()*(window.innerWidth-200))+"px";c.style.top=(20+Math.random()*(window.innerHeight-100))+"px";c.style.zIndex="95";c.style.color="#ff0033";c.style.borderColor="#ff0033";document.body.appendChild(c)}
+setTimeout(function(){
+document.querySelectorAll(".bn").forEach(function(e){if(!e.id)e.remove()});
+$("iz").classList.remove("a");$("it").style.opacity="0";
+D.sh("鼬","…この術から逃れることはできない。",2000);
+setTimeout(function(){D.hd();lock=false},2500);
+},1000);
+},900)}
+function success(){lock=true;
+var i=$("x"),s=$("ok");i.classList.remove("a");sfx("s");
+spk("ずっと好きでした。ありがとう。");
+D.sh("あなたの声","ずっと… ずっと好きでした。これからよろしくお願いします。");
+setTimeout(function(){s.classList.add("a");crH();setTimeout(function(){D.hd();lock=false},2500)},600)}
+function init(){crP();crP2();crXH();$("y").onclick=function(){if(lock)return;playBGM();success()};$("n").onclick=function(){if(lock)return;playBGM();var r=Math.random();if(r<0.5)ftg();else if(r<0.8)kamui();else izanami()};$("z").onclick=function(){location.reload()};setTimeout(function(){D.sh("あなた","ねえ… ちょっと言いたいことがあるんだ。");setTimeout(function(){D.sh("あなた","ずっと前から… 君のことが好きでした。",3000)},2500)},1000)}
+init();
+</script>
+</body>
+</html>
